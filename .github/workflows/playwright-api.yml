@@ -20,7 +20,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Playwright API Tests
+      - name: Install Chromium for API Mocking tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright API & Mocking Tests
         env:
           BASE_URL: https://restful-booker.herokuapp.com
           API_USERNAME: admin
