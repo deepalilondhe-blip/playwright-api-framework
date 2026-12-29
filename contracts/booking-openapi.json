@@ -1,0 +1,72 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Restful Booker API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/booking": {
+      "post": {
+        "summary": "Create a booking",
+        "responses": {
+          "200": {
+            "description": "Booking created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CreateBookingResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/{id}": {
+      "get": {
+        "summary": "Get booking by ID",
+        "responses": {
+          "200": {
+            "description": "Booking details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Booking" }
+              }
+            }
+          },
+          "404": { "description": "Booking not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BookingDates": {
+        "type": "object",
+        "required": ["checkin", "checkout"],
+        "properties": {
+          "checkin": { "type": "string" },
+          "checkout": { "type": "string" }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "required": ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates"],
+        "properties": {
+          "firstname": { "type": "string" },
+          "lastname": { "type": "string" },
+          "totalprice": { "type": "number" },
+          "depositpaid": { "type": "boolean" },
+          "bookingdates": { "$ref": "#/components/schemas/BookingDates" },
+          "additionalneeds": { "type": "string" }
+        }
+      },
+      "CreateBookingResponse": {
+        "type": "object",
+        "required": ["bookingid", "booking"],
+        "properties": {
+          "bookingid": { "type": "number" },
+          "booking": { "$ref": "#/components/schemas/Booking" }
+        }
+      }
+    }
+  }
+}
